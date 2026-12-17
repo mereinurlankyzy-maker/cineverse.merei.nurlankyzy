@@ -1,0 +1,32 @@
+<!doctype html><html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CINEVERSE Кино агенті</title><style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:linear-gradient(135deg,#fbf8ff,#fffaf1);font:16px Arial;color:#34284b}.box{max-width:780px;margin:30px auto;background:#fff;border:1px solid #e8ddf7;border-radius:24px;padding:22px;box-shadow:0 15px 40px #8d72c71a}.brand{text-align:center;color:#8062b5;letter-spacing:3px;font-weight:bold}h1{text-align:center}.sub{text-align:center;color:#877991}.chat{height:340px;overflow:auto;background:#fcfaff;border:1px solid #eee5fa;border-radius:16px;padding:14px;margin:20px 0}.msg{padding:12px 14px;border-radius:14px;margin:10px 0;max-width:90%;white-space:pre-wrap;line-height:1.45}.bot{background:#f0e8ff}.user{background:#e8f4ff;margin-left:auto}.row{display:flex;gap:8px}.row input{flex:1;min-width:0;padding:13px;border:1px solid #d9cbe9;border-radius:12px;font-size:16px}button{border:0;border-radius:12px;padding:12px 15px;background:#8062b5;color:white;font-weight:bold;cursor:pointer}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{background:#f1e9ff;color:#7252a5;font-size:13px}.foot{text-align:center;color:#9a8eaa;font-size:12px}@media(max-width:520px){.box{padding:14px}.row{flex-direction:column}}
+</style><body><main class="box"><div class="brand">CINEVERSE · MEDIA & CINEMA</div><h1>Кино ақпараттық агенті 🎬</h1><p class="sub">Фильмдер мен жанрлар туралы деректерге негізделген көмекші</p><div class="chat" id="chat"><div class="msg bot">Сәлем! Мен CINEVERSE кино агентімін. Фильм атауын, жанрды немесе «ұсыныс бер» деп жазыңыз.</div></div><div class="row"><input id="q" placeholder="Мысалы: фантастика ұсын"><button onclick="send()">Жіберу</button></div><div class="quick"><button onclick="ask('Комедия ұсын')">😂 Комедия</button><button onclick="ask('Фантастика ұсын')">🚀 Фантастика</button><button onclick="ask('Анимация ұсын')">✨ Анимация</button><button onclick="ask('Рейтинг бойынша үздіктер')">⭐ Үздік рейтинг</button><button onclick="ask('Кездейсоқ фильм')">🎲 Кездейсоқ</button><button onclick="ask('Статистика')">📊 Статистика</button></div></main><p class="foot">CINEVERSE · © 2026</p>
+<script>
+const data=[
+["The Grand Budapest Hotel","Комедия",8.1,2014,"Ерекше қонақүйдегі қызықты оқиғалар туралы стильді комедия."],
+["Inside Out","Анимация",8.1,2015,"Адам эмоцияларының ішкі әлемін көрсететін анимация."],
+["Interstellar","Фантастика",8.7,2014,"Ғарыш, уақыт және адамзат болашағы туралы ғылыми фантастика."],
+["The Martian","Фантастика",8.0,2015,"Марста жалғыз қалған астронавттың аман қалу тарихы."],
+["La La Land","Романтика",8.0,2016,"Музыка, арман және махаббат туралы мюзикл."],
+["Pride and Prejudice","Романтика",7.8,2005,"Қарым-қатынас туралы классикалық романтикалық драма."],
+["Knives Out","Детектив",7.9,2019,"Құпияны зерттейтін жұмбақ детектив."],
+["Spider-Man: Into the Spider-Verse","Анимация",8.4,2018,"Өрмекші-адам әлеміндегі стильді анимациялық оқиға."],
+["The Pursuit of Happyness","Драма",8.0,2006,"Мақсатына ұмтылған әке туралы драма."],
+["The Intouchables","Комедия",8.5,2011,"Достық туралы жылы комедия-драма."]
+];
+const chat=document.getElementById('chat'),q=document.getElementById('q');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function ask(t){q.value=t;send()}
+function send(){let s=q.value.trim();if(!s)return;add(s,'user');q.value='';setTimeout(()=>add(reply(s.toLowerCase()),'bot'),150)}
+function reply(s){
+if(s.includes('статист')||s.includes('қанша')){let avg=(data.reduce((a,m)=>a+m[2],0)/data.length).toFixed(1);return `Деректер базасының статистикасы:\n• Фильм: ${data.length}\n• Жанр: ${new Set(data.map(m=>m[1])).size}\n• Орташа рейтинг: ${avg}/10\nБұл көрсеткіштер осы демо деректерден есептелді.`}
+if(s.includes('кездейсоқ')||s.includes('random')){let m=data[Math.floor(Math.random()*data.length)];return `🎲 ${m[0]} (${m[3]})\n${m[1]} · ${m[2]}/10\n${m[4]}`}
+if(s.includes('үздік')||s.includes('рейтинг')||s.includes('жоғары'))return '⭐ Рейтинг бойынша үздік:\n'+[...data].sort((a,b)=>b[2]-a[2]).slice(0,5).map((m,i)=>`${i+1}. ${m[0]} — ${m[2]}/10`).join('\n');
+const genres={'комедия':'Комедия','күлкі':'Комедия','фантастика':'Фантастика','анимация':'Анимация','мультфильм':'Анимация','романтика':'Романтика','махаббат':'Романтика','детектив':'Детектив','драма':'Драма'};
+for(let k in genres)if(s.includes(k)){let a=data.filter(m=>m[1]===genres[k]);return `🎬 ${genres[k]} ұсыныстары:\n`+a.map(m=>`• ${m[0]} (${m[3]}) — ${m[2]}/10\n${m[4]}`).join('\n\n')}
+let m=data.find(m=>s.includes(m[0].toLowerCase()));if(m)return `${m[0]} (${m[3]})\nЖанр: ${m[1]} · Рейтинг: ${m[2]}/10\n${m[4]}`;
+if(s.includes('сәлем')||s.includes('салем'))return 'Сәлем! Комедия, фантастика, романтика, детектив, драма немесе анимация жанрын сұрап көріңіз.';
+return 'Фильм атауы немесе жанрмен сұрап көріңіз: «Фантастика ұсын», «Interstellar туралы», «Үздік рейтинг», «Статистика».'
+}
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+</script></body></html>

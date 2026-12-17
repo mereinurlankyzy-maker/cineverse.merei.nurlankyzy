@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEVERSE — 3D Cinema</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;color:#42365d;background:radial-gradient(circle at top,#fff 0%,#f7f1ff 48%,#fdf7ec 100%);overflow:hidden}
+.scene{text-align:center;padding:30px;perspective:900px}
+.brand{font-size:clamp(32px,7vw,64px);font-weight:800;letter-spacing:.15em;margin:0 0 10px;color:#8062b5}
+.subtitle{font-size:clamp(14px,2.5vw,18px);letter-spacing:.12em;color:#9b8ab4;margin:0 0 55px}
+.stage{height:240px;width:240px;margin:0 auto 35px;display:grid;place-items:center;perspective:700px}
+.reel{width:190px;height:190px;position:relative;border-radius:50%;
+background:linear-gradient(145deg,#f6e4b7,#c9b0f2 55%,#9b7bc9);
+border:12px solid #8062b5;box-shadow:0 25px 45px #8d72c744,inset 0 4px 14px #fff9;
+transform-style:preserve-3d;animation:spin 8s linear infinite}
+.reel:before{content:"";position:absolute;inset:19px;border:10px dotted #fff9;border-radius:50%}
+.hole{position:absolute;width:46px;height:46px;border-radius:50%;background:#fff5ed;border:9px solid #8062b5;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #f3dfb4}
+.spark{position:absolute;color:#d2a84f;font-size:30px;animation:twinkle 2s ease-in-out infinite}
+.s1{top:15%;left:20%}.s2{top:25%;right:18%;animation-delay:.6s}.s3{bottom:18%;left:24%;animation-delay:1s}.s4{bottom:15%;right:22%;animation-delay:1.4s}
+.tag{display:inline-block;padding:12px 24px;border:1px solid #d8c8f1;border-radius:30px;background:#fff9;font-size:13px;letter-spacing:.08em;color:#8062b5}
+.note{margin-top:26px;color:#a49ab3;font-size:12px}
+@keyframes spin{from{transform:rotateX(18deg) rotateY(0deg) rotateZ(0deg)}to{transform:rotateX(18deg) rotateY(360deg) rotateZ(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.reel,.spark{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <h1 class="brand">CINEVERSE</h1>
+  <p class="subtitle">ӘР КАДР — БІР ӘЛЕМ</p>
+  <div class="stage" aria-label="Айналып тұрған 3D кино таспасы">
+    <div class="reel"><div class="hole"></div></div>
+    <span class="spark s1">✦</span><span class="spark s2">✧</span>
+    <span class="spark s3">✦</span><span class="spark s4">✧</span>
+  </div>
+  <div class="tag">✦ 3D CINEMA EXPERIENCE ✦</div>
+  <p class="note">Кино әлеміне қош келдіңіз</p>
+</main>
+</body>
+</html>
